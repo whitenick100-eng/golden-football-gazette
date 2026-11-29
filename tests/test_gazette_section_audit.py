@@ -141,7 +141,7 @@ for(const [time,expected] of [
 assert.equal(isRivalryEdition(NaN),false);
 """],cwd=ROOT,check=True)
 
-    def test_early_morning_schedule_and_rivalry_theme(self):
+    def test_early_morning_schedule_and_playoff_theme(self):
         workflow=(ROOT/".github/workflows/refresh-and-deploy.yml").read_text()
         self.assertIn("cron: '5 10 * * *'",workflow)
         self.assertIn("python scripts/gazette_section_audit.py",workflow)
@@ -150,9 +150,14 @@ assert.equal(isRivalryEdition(NaN),false);
         html=(ROOT/"index.html").read_text()
         self.assertIn("Historical Week 11 archive",html)
         self.assertIn('src="assets/lead-story-live.js"',html)
-        for image in ("assets/stadium-nfl-unbranded.webp",
-                      "assets/rivalry-masthead.webp"):
-            self.assertIn(image,html)
+        self.assertIn("assets/stadium-nfl-unbranded.webp",html)
+        masthead=html.split('<header class="gazette-masthead rivalry-masthead">',1)[1].split('</header>',1)[0]
+        self.assertIn('class="playoff-banner"',masthead)
+        self.assertEqual(masthead.count('class="playoff-bracket"'),2)
+        self.assertNotIn('assets/rivalry-masthead.webp',masthead)
+        for image in ("assets/golden-football-trophy.webp","assets/golden-toilet-trophy.webp"):
+            self.assertIn(image,masthead)
+            self.assertTrue((ROOT/image).is_file())
         js=(ROOT/"assets/lead-story-live.js").read_text()
         self.assertIn("headline.textContent",js)
         self.assertIn("body.textContent",js)
