@@ -611,18 +611,23 @@ body:before{background:linear-gradient(180deg,rgba(2,7,13,.05),rgba(2,17,15,.04)
  .gazette-record-card{flex-direction:column;align-items:flex-start}
  .gazette-nfl-report-grid>.injury-report,.gazette-nfl-report-grid>.transactions-desk{padding:10px}}
 
-/* Rivalry Week: only the title masthead changes. Full artwork is kept uncropped. */
+/* Fantasy playoff edition: only the title masthead changes. */
 .gazette-masthead.rivalry-masthead{
   grid-template-columns:minmax(52px,1fr) minmax(0,3fr) minmax(52px,1fr)!important;
   gap:8px!important;padding:6px!important;
-  background:linear-gradient(100deg,#460a12,#09101d 48%,#062654)!important;
+  background:radial-gradient(ellipse at 10% 0%,#b48b3b66,transparent 40%),radial-gradient(ellipse at 90% 0%,#b48b3b66,transparent 40%),linear-gradient(100deg,#17130b,#09101d 48%,#17130b)!important;
   border:3px double #e4b866!important;overflow:hidden;position:relative;
 }
 .rivalry-masthead .rivalry-banner{display:block;grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;border-radius:3px}
 .rivalry-masthead .masthead-side{color:#ffdb92}
 .rivalry-masthead .masthead-trophy{display:block;height:clamp(42px,6vw,80px);width:auto;max-width:100%;object-fit:contain}
 .rivalry-masthead .masthead-center{min-width:0;color:#fff3d8;padding:3px}
-.rivalry-masthead h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important}
+.rivalry-masthead h1{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0!important;padding:0!important;color:#ffe7ab;text-shadow:0 3px 12px #000!important}
+.rivalry-masthead .playoff-banner{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(0,3fr) 1fr;align-items:center;gap:8px;padding:clamp(12px,3vw,42px) 8px;background:linear-gradient(180deg,#050b16aa,#050b16dd),repeating-linear-gradient(90deg,transparent 0 9.8%,#e9d9b622 10% 10.2%);border:1px solid #b48b3b;text-align:center;color:#ffe7ab}
+.playoff-banner .playoff-bracket{width:100%;max-width:130px;height:auto;justify-self:center;opacity:.7}
+.playoff-banner .playoff-kicker{font:700 clamp(.65rem,1.5vw,1.1rem) Georgia,serif;letter-spacing:.08em;color:#ffe3ae;margin:6px 0}
+.playoff-banner .playoff-title{font:900 clamp(1.3rem,4.4vw,4.6rem)/1.05 Georgia,serif;text-shadow:0 3px 12px #000}
+@media(max-width:700px){.rivalry-masthead .playoff-banner{grid-template-columns:30px minmax(0,1fr) 30px;gap:3px}.playoff-banner .playoff-kicker{letter-spacing:0}}
 .rivalry-masthead .eyebrow{color:#ffe3ae!important}
 .rivalry-masthead .masthead-live-date{color:#fff3d8;background:none!important}
 .rivalry-masthead .masthead-edition{color:#ffe3ae}
@@ -715,8 +720,8 @@ article.page.governors-cup-active > h2{
   </div>
   <p id="nfl-stat-ticker-status" class="nfl-ticker-source" role="status" aria-live="polite">Connecting to ESPN NFL player statistics</p>
 </section>
-<header class="gazette-masthead rivalry-masthead"><img class="rivalry-banner" src="assets/rivalry-masthead.webp" width="2172" height="724" alt="College football rivalry: vintage 1990s-style Louisville Cardinal on the left and Kentucky Wildcat on the right, facing off in a stadium">
-<div class="masthead-side"><img class="masthead-trophy" src="assets/golden-football-trophy.webp" width="480" height="600" alt="Golden Football championship trophy" aria-label="Golden Football championship trophy"><span>Golden Football</span></div><div class="masthead-center"><div class="eyebrow">College Football Rivalry Week · 2026</div><h1>The Golden Football Gazette</h1><div class="sub masthead-live-date"><span class="date-label">Today · Eastern Time</span><time id="gazette-current-datetime" aria-label="Current Eastern date and time">Current Eastern date and time</time></div><div class="masthead-edition">Gridiron Giggles · Football, Family &amp; Rivalries</div></div><div class="masthead-side"><img class="masthead-trophy" src="assets/golden-toilet-trophy.webp" width="480" height="600" alt="Golden Toilet last-place trophy" aria-label="Golden Toilet last-place trophy"><span>Golden Toilet</span></div></header>
+<header class="gazette-masthead rivalry-masthead"><div class="playoff-banner"><svg class="playoff-bracket" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 10H30V35H55 M5 40H30V35 M5 60H30V85H55 M5 90H30V85 M55 35V85 M55 60H95" fill="none" stroke="#e4b866" stroke-width="2"/></svg><div><div class="playoff-kicker">2026 Fantasy Football · Playoff Edition</div><h1>The Golden Football Gazette</h1><div class="playoff-kicker">The Road to the Golden Football</div></div><svg class="playoff-bracket" viewBox="0 0 100 100" aria-hidden="true"><path d="M95 10H70V35H45 M95 40H70V35 M95 60H70V85H45 M95 90H70V85 M45 35V85 M45 60H5" fill="none" stroke="#e4b866" stroke-width="2"/></svg></div>
+<div class="masthead-side"><img class="masthead-trophy" src="assets/golden-football-trophy.webp" width="480" height="600" alt="Golden Football championship trophy" aria-label="Golden Football championship trophy"><span>Golden Football</span></div><div class="masthead-center"><div class="eyebrow">Fantasy Football Playoff Race · 2026</div><div class="sub masthead-live-date"><span class="date-label">Today · Eastern Time</span><time id="gazette-current-datetime" aria-label="Current Eastern date and time">Current Eastern date and time</time></div><div class="masthead-edition">Gridiron Giggles · Championship &amp; Consolation Race</div></div><div class="masthead-side"><img class="masthead-trophy" src="assets/golden-toilet-trophy.webp" width="480" height="600" alt="Golden Toilet last-place trophy" aria-label="Golden Toilet last-place trophy"><span>Golden Toilet</span></div></header>
 
 <!-- Mobile-only layout/navigation: all original desktop sections remain intact.
      The phone view references the SAME real ESPN ticker, matchup cards, and
