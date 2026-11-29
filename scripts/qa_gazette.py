@@ -42,14 +42,16 @@ def validate():
 
     assert "40 — 50 — 40" not in page, "Old yard-number strip returned"
     assert 'id="gazette-current-datetime"' in page, "Live Gazette date/time missing from masthead"
-    # Rivalry artwork is local, uncropped, and restricted to the masthead.
+    # Playoff artwork is responsive and restricted to the masthead.
     assert '<header class="gazette-masthead rivalry-masthead">' in page
     masthead=page.split('<header class="gazette-masthead rivalry-masthead">',1)[1].split('</header>',1)[0]
-    assert 'src="assets/rivalry-masthead.webp"' in masthead
-    assert page.count('src="assets/rivalry-masthead.webp"') == 1
-    assert (ROOT/"assets/rivalry-masthead.webp").is_file(), "Rivalry banner asset must be uploaded before merge"
+    assert '<div class="playoff-banner">' in masthead
+    assert page.count('<div class="playoff-banner">') == 1
+    assert masthead.count('<svg class="playoff-bracket"') == 2
+    assert 'src="assets/rivalry-masthead.webp"' not in masthead
+    assert 'The Road to the Golden Football' in masthead
     assert 'The Golden Football Gazette</h1>' in masthead
-    assert 'College Football Rivalry Week · 2026' in masthead
+    assert 'Fantasy Football Playoff Race · 2026' in masthead
     assert 'dancing-turkey' not in masthead and 'Thanksgiving' not in masthead
     assert 'Golden Football championship trophy' in masthead
     assert 'Golden Toilet last-place trophy' in masthead
@@ -57,7 +59,8 @@ def validate():
     assert masthead.index('src="assets/golden-football-trophy.webp"') < masthead.index('class="masthead-center"') < masthead.index('src="assets/golden-toilet-trophy.webp"')
     for trophy in ('golden-football-trophy.webp', 'golden-toilet-trophy.webp'):
         assert (ROOT/'assets'/trophy).is_file(), f'Missing required trophy artwork: {trophy}'
-    assert 'aspect-ratio:3/1;object-fit:contain' in page
+    assert '.rivalry-masthead .playoff-banner{grid-column:1/-1' in page
+    assert '.rivalry-masthead .playoff-banner{grid-template-columns:30px minmax(0,1fr) 30px' in page
     assert '@media(prefers-reduced-motion:reduce)' in page
     assert "new Intl.DateTimeFormat('en-US'" in page and "timeZone:'America/New_York'" in page
     assert "setInterval(refreshMastheadTime,60000)" in page, "Masthead clock must refresh every minute"
