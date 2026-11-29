@@ -201,7 +201,7 @@ def validate():
     assert page.count('id="gazette-mobile-articlebar"')==1
     assert page.count('id="espn-games"')==1
     assert 'assets/stadium-nfl-unbranded.webp' in page
-    assert 'assets/rivalry-masthead.webp' in page
+    assert '<div class="playoff-banner">' in masthead
     # The lead story is sourced by verified ESPN standings only; every covered
     # section gets an inspectable timestamp/semantic-change audit.
     assert '<script src="assets/lead-story-live.js"></script>' in page
