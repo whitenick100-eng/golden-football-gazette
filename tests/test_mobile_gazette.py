@@ -26,10 +26,11 @@ class GazetteMobileLayoutTests(unittest.TestCase):
         self.assertIn('data-gazette-mobile-view="article-one"',rest)
         self.assertIn('data-gazette-mobile-view="article-two"',rest)
 
-    def test_rivalry_header_stadium_and_trophies_remain(self):
+    def test_playoff_header_stadium_and_trophies_remain(self):
         for marker in (
             'assets/stadium-nfl-unbranded.webp',
-            'assets/rivalry-masthead.webp',
+            'class="playoff-banner"',
+            'class="playoff-bracket"',
             'assets/golden-football-trophy.webp',
             'assets/golden-toilet-trophy.webp',
             'class="gazette-masthead rivalry-masthead"',
