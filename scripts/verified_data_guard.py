@@ -234,6 +234,38 @@ def progress_key(name, value):
     return None
 
 
+def score_regression(name, candidate, prior):
+    """Reject missing previously published games and loss of confirmed finals.
+    Allow legitimate score corrections; do not assume scores only increase.
+    """
+    if name not in ("league.json", "nfl-week.json"):
+        return False
+    if progress_key(name, candidate) != progress_key(name, prior):
+        return False
+    key = "matchups" if name == "league.json" else "games"
+    current = {str(g.get("id")): g for g in candidate[key] if g.get("id") is not None}
+    for old in prior[key]:
+        if old.get("id") is None:
+            continue
+        new = current.get(str(old["id"]))
+        if new is None:
+            return True
+        if name == "league.json":
+            if old.get("winner") in ("HOME", "AWAY", "TIE") and new.get("winner") not in ("HOME", "AWAY", "TIE"):
+                return True
+            field = "points"
+        else:
+            if (old.get("completed") or old.get("statusType") == "post") and not (new.get("completed") or new.get("statusType") == "post"):
+                return True
+            if old.get("statusType") == "in" and new.get("statusType") == "pre":
+                return True
+            field = "score"
+        for side in ("home", "away"):
+            if old[side].get(field) is not None and new[side].get(field) is None:
+                return True
+    return False
+
+
 def choose(name, candidate, prior, now):
     """Compare a new feed against the last verified backup; never regress."""
     good, reason = valid(name, candidate, now)
@@ -245,6 +277,8 @@ def choose(name, candidate, prior, now):
             current_key, old_key = progress_key(name, candidate), progress_key(name, prior)
             if current_key is not None and old_key is not None and current_key < old_key:
                 good, reason = False, "ESPN week/scoring period regressed"
+    if good and prior_ok and score_regression(name, candidate, prior):
+        good, reason = False, "published game coverage or score status regressed"
     if good:
         return candidate, "VERIFIED", reason
     if prior_ok:
