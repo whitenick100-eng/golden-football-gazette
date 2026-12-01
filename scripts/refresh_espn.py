@@ -71,6 +71,8 @@ def merge_schedule(base, current, week=None):
             for side in ("home", "away"))
         if not sides_match:
             continue
+        if old.get("winner") in {"HOME", "AWAY", "TIE"} and game.get("winner") not in {"HOME", "AWAY", "TIE"}:
+            continue  # Never patch confirmed final scores with an undecided response.
         for side in ("home", "away"):
             for key in ("totalPointsLive", "totalPoints", "totalProjectedPointsLive"):
                 validated = point(game[side].get(key))
@@ -174,6 +176,8 @@ def refresh():
     playoff_settings = {}
     try:
         config = get_json(BASE_URL + "?view=mSettings")
+        if str(config.get("id")) != LEAGUE or config.get("seasonId") != YEAR:
+            raise ValueError("ESPN playoff settings identity mismatch")
         rule = ((config.get("settings") or {}).get("scheduleSettings") or {})
         spots = rule.get("playoffTeamCount")
         regular_weeks = rule.get("matchupPeriodCount")

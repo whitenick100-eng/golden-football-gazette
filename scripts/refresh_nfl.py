@@ -40,6 +40,10 @@ def build():
     season_type = current.get("season", {}).get("type", 2)
     url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype={season_type}&week={week}&limit=100"
     data = get(url)
+    if (data.get("week", {}).get("number") != week
+            or data.get("season", {}).get("year") != season
+            or data.get("season", {}).get("type") != season_type):
+        raise ValueError("NFL scoped scoreboard identity mismatch")
     # ESPN may retain the completed week on Tuesday morning. Advance only
     # to a verified next regular-season slate, never by guessing game data.
     local = now.astimezone(ZoneInfo("America/New_York"))
@@ -54,6 +58,7 @@ def build():
             candidate = get(url.replace(f"&week={week}&", f"&week={week+1}&"))
             if (candidate.get("week", {}).get("number") == week+1
                     and candidate.get("season", {}).get("year") == season
+                    and candidate.get("season", {}).get("type") == season_type
                     and candidate.get("events")
                     and all(dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")) > now for e in candidate["events"])):
                 week += 1
