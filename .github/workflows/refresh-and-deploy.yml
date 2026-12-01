@@ -22,6 +22,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      audit_sha256: ${{ steps.audit_checksum.outputs.sha256 }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -101,6 +103,9 @@ jobs:
         run: |
           python scripts/build_public_site.py
           python scripts/qa_public_site.py
+      - name: Record expected section audit checksum
+        id: audit_checksum
+        run: echo "sha256=$(sha256sum public/data/daily-update-report.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload allowlisted website artifact only
@@ -131,3 +136,47 @@ jobs:
           timeout: 600000
           error_count: 5
           reporting_interval: 10000
+      - name: Verify actual published Gazette section audit
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.audit_sha256 }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, time, urllib.request
+          from urllib.error import URLError
+          base = "https://whitenick100-eng.github.io/golden-football-gazette/"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  raise ValueError("Unexpected publication redirect")
+          opener = urllib.request.build_opener(NoRedirect)
+          def fetch(path):
+              req = urllib.request.Request(base + path + "?verification=" + os.environ["GITHUB_RUN_ID"], headers={"Cache-Control":"no-cache"})
+              with opener.open(req, timeout=20) as response:
+                  raw = response.read(2000001)
+              if len(raw) > 2000000:
+                  raise ValueError("Publication response too large")
+              return raw
+          expected = os.environ["EXPECTED_SHA256"]
+          if len(expected) != 64:
+              raise SystemExit("Missing build audit checksum")
+          for attempt in range(6):
+              try:
+                  raw = fetch("data/daily-update-report.json")
+                  if hashlib.sha256(raw).hexdigest() != expected:
+                      raise ValueError("Published audit differs from build")
+                  doc = json.loads(raw)
+                  keys = {"lead_story","espn_matchups","playoffs","consolation","football_desk","from_editor","nfl_review_preview","page_one","page_two","key_starters_out","waivers"}
+                  if doc.get("leagueId") != "1413446022" or set(doc["sections"]) != keys:
+                      raise ValueError("Published audit identity or section coverage mismatch")
+                  if not fetch("index.html"):
+                      raise ValueError("Empty published homepage")
+                  break
+              except (OSError, ValueError, KeyError, TypeError) as exc:
+                  print("Publication verification attempt", attempt+1, type(exc).__name__)
+                  if attempt == 5:
+                      raise SystemExit("Published Gazette could not be verified")
+                  time.sleep(20)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
+              out.write("## Live publication verified\n\nPublished audit matches this build; homepage reachable. This does not certify source freshness or browser rendering.\n\n")
+              for section in doc["sections"].values():
+                  out.write("- " + section["label"] + ": " + section["status"] + "\n")
+          PY
