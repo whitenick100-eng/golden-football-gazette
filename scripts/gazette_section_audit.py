@@ -91,6 +91,8 @@ def status_for(name, payload, stamp, description, now, prior,
         state = "STALE"
     elif not previous.get("fingerprint"):
         state = "VERIFIED_BASELINE"
+    elif old_time and time < old_time:
+        state = "SOURCE_REGRESSED"
     elif signature == previous.get("fingerprint"):
         state = "UNCHANGED_VERIFIED"
     elif old_time and time <= old_time:
@@ -98,7 +100,9 @@ def status_for(name, payload, stamp, description, now, prior,
     else:
         state = "UPDATED"
     return {"label":LABELS[name],"status":state,"sourceAt":stamp if time else None,
-            "fingerprint":signature, "details":description}
+            "fingerprint":signature, "details":description,
+            "sourceAgeHours":round((now-time).total_seconds()/3600,2) if time else None,
+            "maxAgeHours":max_age_hours}
 
 
 def build(now=None, root=ROOT, prior=None):
@@ -119,7 +123,7 @@ def build(now=None, root=ROOT, prior=None):
          and league.get("status")!="unavailable"
          and len(league.get("standings") or [])==10
          and when(league.get("fetchedAt")))
-    valid_nfl=bool(nfl and nfl.get("season")==2026 and isinstance(nfl.get("games"),list)
+    valid_nfl=bool(nfl and nfl.get("season")==2026 and isinstance(nfl.get("games"),list) and bool(nfl.get("games"))
          and when(nfl.get("fetchedAt")))
     valid_stories=bool(stories and stories.get("status")=="available"
          and isinstance(stories.get("coverage"),list)
@@ -145,7 +149,7 @@ def build(now=None, root=ROOT, prior=None):
     matches=[g for g in league.get("matchups",[]) if isinstance(g,dict) and
              g.get("week")==league.get("currentMatchupPeriod")] if valid_league else []
     finals=sum(g.get("winner") in ("HOME","AWAY","TIE") for g in matches)
-    put("espn_matchups",matches if valid_league else None,league.get("fetchedAt") if valid_league else None,
+    put("espn_matchups",matches if valid_league and matches else None,league.get("fetchedAt") if valid_league else None,
         "ESPN fantasy week "+str(league.get("currentMatchupPeriod"))+
         ": "+str(len(matches))+" matchups, "+str(finals)+" ESPN-final results." if valid_league else
         "Fantasy matchup snapshot unavailable.")
@@ -171,11 +175,13 @@ def build(now=None, root=ROOT, prior=None):
         "Daily verified sports briefs unavailable.")
     approved=bool(editorial and editorial.get("editorialStatus")=="owner-approved-on-merge"
         and isinstance(editorial.get("body"),str) and editorial["body"].strip())
+    editorial_today=approved and editorial.get("date")==now.astimezone(EASTERN).date().isoformat()
     put("from_editor",{"date":editorial.get("date"),
         "body":editorial.get("body")} if approved else None,
         editorial.get("approvedAt") or editorial.get("publishedAt") if approved else None,
         "Owner-approved article only; historical fallback is not an automatic daily editorial.",
-        override="OWNER_APPROVED_ARCHIVE" if approved else "APPROVAL_REQUIRED")
+        max_age_hours=28,
+        override=None if editorial_today else ("OWNER_APPROVED_ARCHIVE" if approved else "APPROVAL_REQUIRED"))
     nfl_games=nfl.get("games") if valid_nfl else None
     put("nfl_review_preview",nfl_games,nfl.get("fetchedAt") if valid_nfl else None,
         ("NFL Week "+str(nfl.get("week"))+": "+str(len(nfl_games))+" verified games, "+
@@ -183,7 +189,7 @@ def build(now=None, root=ROOT, prior=None):
         if valid_nfl else "NFL schedule/results unavailable.")
     one=(pages or {}).get("pageOne") or {}
     one_ok=one.get("status")=="verified" and len(one.get("standings") or [])==10
-    put("page_one",{k:v for k,v in one.items() if k!="sourceAt"} if one_ok else None,
+    put("page_one",{k:v for k,v in one.items() if k not in ("sourceAt","publishedAt")} if one_ok else None,
         one.get("sourceAt") if one_ok else None,
         ("48-hour verified edition published "+str(one.get("publishedAt"))+
          "; ESPN source "+str(one.get("sourceAt"))+".") if one_ok else
@@ -192,7 +198,7 @@ def build(now=None, root=ROOT, prior=None):
     two_ok=(two.get("status")=="available" and
         two.get("editionDateEastern")==now.astimezone(EASTERN).date().isoformat()
         and isinstance(two.get("fictionNotice"),str) and "invented" in two.get("fictionNotice",""))
-    put("page_two",{k:v for k,v in two.items() if k!="publishedAt"} if two_ok else None,
+    put("page_two",{k:v for k,v in two.items() if k not in ("publishedAt","sourceAt")} if two_ok else None,
         two.get("publishedAt") if two_ok else None,
         ("Daily edition "+str(two.get("editionDateEastern"))+", "+
          str(len(two.get("interviews") or []))+" explicitly fictional fan interviews.")
@@ -207,7 +213,8 @@ def build(now=None, root=ROOT, prior=None):
         str(injuries.get("doubtfulCount",0))+" doubtful; "+
         str(injuries.get("reserveCount",0))+" IR/PUP."+
         (" Coverage incomplete." if not injuries.get("coverageComplete") else ""))
-        if valid_inj else "Starter OUT injury watch unavailable.",max_age_hours=72)
+        if valid_inj else "Starter OUT injury watch unavailable.",max_age_hours=72,
+        override="PARTIAL_COVERAGE" if valid_inj and not injuries.get("coverageComplete") else None)
     moves=wire.get("moves") if valid_wire else None
     put("waivers",moves,wire.get("fetchedAt") if valid_wire else None,
         ("ESPN key roster wire: "+str(wire.get("total",len(moves)))+" featured moves, "+
@@ -219,7 +226,13 @@ def build(now=None, root=ROOT, prior=None):
         "editionDateEastern":now.astimezone(EASTERN).date().isoformat(),
         "site":"https://whitenick100-eng.github.io/golden-football-gazette/",
         "sections":{key:section[key] for key in KEYS},
-        "notes":"This audit verifies source timestamps and content changes; a successful build does not prove Pages deployment. Page One remains on its 48h factual schedule and independent editorial still requires owner approval."}
+        "notes":"This audit verifies source timestamps and content changes; a successful build does not prove Pages deployment. Page One remains on its 48h factual schedule and routine editorial uses standing owner approval; deployment must be verified separately."}
+    counts={}
+    for entry in result["sections"].values():
+        state=entry["status"]
+        counts[state]=counts.get(state,0)+1
+    result["statusCounts"]=counts
+    result["deploymentVerified"]=False
     return result
 
 
@@ -247,7 +260,7 @@ def main():
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as fp:
             fp.write(report+"\n")
     for name,item in result["sections"].items():
-        if item["status"] in ("UNVERIFIED","STALE","CHANGED_WITHOUT_NEW_SOURCE","ARCHIVE_FALLBACK"):
+        if item["status"] in ("UNVERIFIED","STALE","CHANGED_WITHOUT_NEW_SOURCE","ARCHIVE_FALLBACK","SOURCE_REGRESSED","PARTIAL_COVERAGE","OWNER_APPROVED_ARCHIVE","APPROVAL_REQUIRED"):
             print("::warning::"+item["label"]+" status: "+item["status"])
     return 0
 
