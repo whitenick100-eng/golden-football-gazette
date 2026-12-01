@@ -16,6 +16,7 @@ import shutil
 import sys
 import urllib.error
 import urllib.request
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -200,7 +201,14 @@ def preload(now=None, fetcher=fetch_previous):
         prior = read_json(DATA / name)
         valid_prior = valid(name, prior, now)[0]
         try:
-            incoming = fetcher(name)
+            for attempt in range(3):
+                try:
+                    incoming = fetcher(name)
+                    break
+                except (OSError, urllib.error.URLError):
+                    if attempt == 2:
+                        raise
+                    time.sleep(2 ** attempt)
             good, detail = valid(name, incoming, now)
             if good:
                 if not valid_prior or time_from(incoming[FEEDS[name]["time"]]) >= time_from(prior[FEEDS[name]["time"]]):
