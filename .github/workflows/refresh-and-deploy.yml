@@ -107,7 +107,7 @@ jobs:
         id: audit_checksum
         run: echo "sha256=$(sha256sum public/data/daily-update-report.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload allowlisted website artifact only
         id: upload
         uses: actions/upload-pages-artifact@v4
