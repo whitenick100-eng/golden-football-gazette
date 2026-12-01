@@ -60,10 +60,12 @@ jobs:
           python scripts/cache_fantasy_logos.py
           python -c "import json; d=json.load(open('assets/fantasy-logos/manifest.json')); print('ESPN logos cached:',sum(bool(t['cached']) for t in d['teams'].values()),'of',len(d['teams']))"
       - name: Recover invalid/regressed feeds and enforce freshness gate
+        id: freshness
         if: always()
+        continue-on-error: true
         run: |
           python scripts/verified_data_guard.py check || {
-            echo "::error::Critical ESPN/NFL feed unavailable, stale or invalid. Gazette deployment blocked; previous live Pages release remains intact."
+            echo "::error::Critical ESPN/NFL feed unavailable, stale or invalid. Normal sports publication blocked; verified editorial recovery must pass separately."
             exit 1
           }
       - name: Write data-health status to Actions job summary
@@ -82,6 +84,11 @@ jobs:
           path: monitor/backup-artifact/
           if-no-files-found: ignore
           retention-days: 90
+      - name: Require normal freshness gate or verified editorial recovery
+        run: |
+          if [ '${{ steps.freshness.outcome }}' != 'success' ]; then
+            python scripts/editorial_recovery.py
+          fi
       - name: Produce factual 48-hour Page One and fictional daily Page Two
         run: python scripts/build_newspaper_pages.py
       - name: Generate per-section daily verification with source comparisons
