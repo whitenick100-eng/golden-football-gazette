@@ -7,6 +7,8 @@ ESPN public league access may be unavailable for private leagues.
 import datetime as dt
 import json
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 
 LEAGUE = "1413446022"
@@ -21,8 +23,19 @@ HEADERS = {"User-Agent":"Mozilla/5.0 GoldenFootballGazette/1.0","Accept":"applic
 
 def get_json(url):
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=25) as response:
-        return json.load(response)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            if exc.code == 429 and exc.headers.get("Retry-After"):
+                raise  # Respect server-directed throttling; retain verified data.
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
 
 def point(value):
     """Only finite, league-plausible ESPN fantasy points."""
