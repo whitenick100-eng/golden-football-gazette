@@ -6,6 +6,8 @@ import datetime as dt
 import json
 import urllib.parse
 import urllib.request
+import urllib.error
+import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -14,8 +16,19 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "GoldenFootballGazette/1.0", "Accept": "application/json"}
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
-        return json.load(r)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            if exc.code == 429 and exc.headers.get("Retry-After"):
+                raise  # Respect server-directed throttling; retain verified data.
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
 
 def build():
     now = dt.datetime.now(dt.timezone.utc)
