@@ -112,6 +112,47 @@ class DailyGazetteAuditTests(unittest.TestCase):
         self.assertEqual(report["sections"]["lead_story"]["status"],"ARCHIVE_FALLBACK")
         self.assertEqual(report["sections"]["from_editor"]["status"],"APPROVAL_REQUIRED")
 
+    def editorial(self, **overrides):
+        article = {"date": "2026-11-25", "body": "# Approved column",
+                   "editorialStatus": "owner-approved-on-merge"}
+        article.update(overrides)
+        (self.root/"editorial/latest.json").write_text(json.dumps(article), encoding="utf-8")
+        return audit.build(now=NOW, root=self.root)["sections"]["from_editor"]
+
+    def test_approved_today_without_timestamp_is_not_an_archive_or_verified_time(self):
+        for fields in ({}, {"approvedAt": "2026-11-25", "publishedAt": "not a timestamp"}):
+            with self.subTest(fields=fields):
+                entry = self.editorial(**fields)
+                self.assertEqual(entry["status"], "APPROVED_TODAY_TIMESTAMP_MISSING")
+                self.assertIsNone(entry["sourceAt"])
+                self.assertIsNone(entry["sourceAgeHours"])
+                self.assertIsNotNone(entry["fingerprint"])
+                self.assertIn("not an archive", entry["details"])
+
+    def test_approved_today_uses_valid_publication_time_if_approval_time_is_invalid(self):
+        entry = self.editorial(approvedAt="bad", publishedAt=STAMP)
+        self.assertEqual(entry["status"], "VERIFIED_BASELINE")
+        self.assertEqual(entry["sourceAt"], STAMP)
+        self.assertEqual(self.editorial(approvedAt="2026-11-25T11:30:00Z")["status"], "STALE")
+
+    def test_editorial_date_and_approval_remain_separate(self):
+        for fields, status in (
+            ({"date": "2026-11-24"}, "OWNER_APPROVED_ARCHIVE"),
+            ({"date": "2026-11-26"}, "UNVERIFIED"),
+            ({"date": "2026-11-99"}, "UNVERIFIED"),
+            ({"date": None}, "UNVERIFIED"),
+            ({"editorialStatus": "draft", "approvedAt": STAMP}, "APPROVAL_REQUIRED"),
+            ({"body": "   "}, "APPROVAL_REQUIRED"),
+        ):
+            with self.subTest(fields=fields):
+                self.assertEqual(self.editorial(**fields)["status"], status)
+
+    def test_edition_day_uses_eastern_not_utc(self):
+        self.editorial()
+        early_utc_next_day = dt.datetime(2026, 11, 26, 3, tzinfo=dt.timezone.utc)
+        entry = audit.build(now=early_utc_next_day, root=self.root)["sections"]["from_editor"]
+        self.assertEqual(entry["status"], "APPROVED_TODAY_TIMESTAMP_MISSING")
+
     def test_stale_sources_are_reported_not_hidden(self):
         nfl=self.root/"data/nfl-week.json"
         content=json.loads(nfl.read_text())
