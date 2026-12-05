@@ -105,6 +105,44 @@ def status_for(name, payload, stamp, description, now, prior,
             "maxAgeHours":max_age_hours}
 
 
+def editorial_status(editorial, now, prior):
+    editorial = editorial or {}
+    body = editorial.get("body")
+    approved = (editorial.get("editorialStatus") == "owner-approved-on-merge"
+                and isinstance(body, str) and bool(body.strip()))
+    payload = stamp = None
+    if not approved:
+        state = "APPROVAL_REQUIRED"
+        details = "No approved editorial with readable content is available."
+    else:
+        date = editorial.get("date")
+        payload = {"date": date, "body": body}
+        stamp = next((editorial[key] for key in ("approvedAt", "publishedAt")
+                      if when(editorial.get(key)) is not None), None)
+        today = now.astimezone(EASTERN).date()
+        try:
+            edition = dt.date.fromisoformat(date)
+            if date != edition.isoformat():
+                edition = None
+        except (TypeError, ValueError):
+            edition = None
+        if edition is None or edition > today:
+            state = "UNVERIFIED"
+            details = "An approved editorial is present, but its edition date is invalid or in the future."
+        elif edition < today:
+            state = "OWNER_APPROVED_ARCHIVE"
+            details = f"The approved {edition} edition is from an earlier day; no current edition is present."
+        elif stamp is None:
+            state = "APPROVED_TODAY_TIMESTAMP_MISSING"
+            details = (f"The approved {edition} edition is present in this build, not an archive. "
+                       "No valid approval or publication timestamp was provided.")
+        else:
+            state = None
+            details = f"The approved {edition} edition is present in this build; see the source timestamp and status."
+    return status_for("from_editor", payload, stamp, details, now, prior,
+                      max_age_hours=28, override=state)
+
+
 def build(now=None, root=ROOT, prior=None):
     now=(now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
     league=read_json("data/league.json",root)
@@ -173,15 +211,7 @@ def build(now=None, root=ROOT, prior=None):
         (str(len(coverage))+" verified-source briefs: "+
          "; ".join(x.get("headline","") for x in coverage[:3])) if valid_stories else
         "Daily verified sports briefs unavailable.")
-    approved=bool(editorial and editorial.get("editorialStatus")=="owner-approved-on-merge"
-        and isinstance(editorial.get("body"),str) and editorial["body"].strip())
-    editorial_today=approved and editorial.get("date")==now.astimezone(EASTERN).date().isoformat()
-    put("from_editor",{"date":editorial.get("date"),
-        "body":editorial.get("body")} if approved else None,
-        editorial.get("approvedAt") or editorial.get("publishedAt") if approved else None,
-        "Owner-approved article only; historical fallback is not an automatic daily editorial.",
-        max_age_hours=28,
-        override=None if editorial_today else ("OWNER_APPROVED_ARCHIVE" if approved else "APPROVAL_REQUIRED"))
+    section["from_editor"] = editorial_status(editorial, now, prior)
     nfl_games=nfl.get("games") if valid_nfl else None
     put("nfl_review_preview",nfl_games,nfl.get("fetchedAt") if valid_nfl else None,
         ("NFL Week "+str(nfl.get("week"))+": "+str(len(nfl_games))+" verified games, "+
@@ -260,7 +290,7 @@ def main():
         with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as fp:
             fp.write(report+"\n")
     for name,item in result["sections"].items():
-        if item["status"] in ("UNVERIFIED","STALE","CHANGED_WITHOUT_NEW_SOURCE","ARCHIVE_FALLBACK","SOURCE_REGRESSED","PARTIAL_COVERAGE","OWNER_APPROVED_ARCHIVE","APPROVAL_REQUIRED"):
+        if item["status"] in ("UNVERIFIED","STALE","CHANGED_WITHOUT_NEW_SOURCE","ARCHIVE_FALLBACK","SOURCE_REGRESSED","PARTIAL_COVERAGE","OWNER_APPROVED_ARCHIVE","APPROVAL_REQUIRED","APPROVED_TODAY_TIMESTAMP_MISSING"):
             print("::warning::"+item["label"]+" status: "+item["status"])
     return 0
 

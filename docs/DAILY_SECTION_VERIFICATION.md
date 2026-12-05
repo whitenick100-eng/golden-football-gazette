@@ -38,6 +38,8 @@ The lead story now reads the existing verified, source-labeled Fantasy League ne
 
 Page One remains on the agreed **48-hour factual cadence**, not an invented daily rewrite. Page Two remains a **daily, clearly fictional fan-interview column** with source-verified fixtures. New independently authored From the Editor articles remain subject to **owner approval and merge**. Existing approved editions retain their approval status; no scheduled job pretends to approve them.
 
+A current Eastern-date editorial with the existing approval marker and a nonblank body is not an archive. If it has no valid approval or publication timestamp, the audit reports `APPROVED_TODAY_TIMESTAMP_MISSING` and leaves `sourceAt` unset. That confirms the current edition is in the build, not its exact publication time or that Pages is serving it. A valid older edition is `OWNER_APPROVED_ARCHIVE`; a missing or unapproved article is `APPROVAL_REQUIRED`.
+
 ## How to activate
 
 Review the PR and merge after security/CI checks pass. The push-to-main publishing workflow will build and deploy the result. The existing daily 7 AM Eastern ChatGPT verification task is already active and can inspect the report after the next successful deployment. A scheduled GitHub trigger cannot be guaranteed to finish by 7 AM; the verification must flag any delays, failed runs or stale source feeds.
