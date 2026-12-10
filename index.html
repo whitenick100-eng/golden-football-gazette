@@ -624,8 +624,7 @@ body:before{background:linear-gradient(180deg,rgba(2,7,13,.05),rgba(2,17,15,.04)
 .rivalry-masthead .masthead-trophy{display:block;height:clamp(65px,8vw,112px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #000) drop-shadow(0 0 10px #efb64977)}
 .rivalry-masthead .masthead-center{min-width:0;color:#fff3d8;padding:6px 3px}
 .rivalry-masthead h1{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0!important;padding:0!important}
-.rivalry-masthead .playoff-banner{
-  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);
+.rivalry-masthead .playoff-banner{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);
   align-items:center;gap:clamp(6px,1.5vw,20px);padding:clamp(24px,4vw,58px) clamp(8px,2vw,24px);
   position:relative;isolation:isolate;overflow:hidden;min-width:0;
   background:radial-gradient(ellipse at 10% 4%,#ffda8b55,transparent 33%),radial-gradient(ellipse at 90% 4%,#ffda8b55,transparent 33%),linear-gradient(180deg,#060c16a8,#060c16c9 55%,#071b15b8),url('assets/stadium-nfl-unbranded.webp') center 55%/cover no-repeat,#081320;
@@ -668,7 +667,7 @@ body:before{background:linear-gradient(180deg,rgba(2,7,13,.05),rgba(2,17,15,.04)
 .rivalry-masthead .masthead-edition{color:#ffe3ae}
 @media(max-width:700px){
   .gazette-masthead.rivalry-masthead{gap:3px!important;padding:4px!important;grid-template-columns:minmax(48px,1fr) minmax(0,3fr) minmax(48px,1fr)!important}
-  .rivalry-masthead .playoff-banner{grid-template-columns:minmax(22px,.6fr) minmax(0,5fr) minmax(22px,.6fr);gap:4px;padding:23px 5px 25px}
+  .rivalry-masthead .playoff-banner{grid-template-columns:30px minmax(0,1fr) 30px;gap:4px;padding:23px 5px 25px}
   .rivalry-masthead .playoff-banner h1{font-size:clamp(1.35rem,5.8vw,2.5rem)!important;line-height:1.1!important}
   .playoff-banner .playoff-kicker{letter-spacing:.045em;font-size:clamp(.53rem,2vw,.74rem);margin-top:9px}
   .playoff-banner .playoff-kicker:first-child{padding:5px 5px;margin-bottom:9px}
