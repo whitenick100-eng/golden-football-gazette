@@ -611,31 +611,73 @@ body:before{background:linear-gradient(180deg,rgba(2,7,13,.05),rgba(2,17,15,.04)
  .gazette-record-card{flex-direction:column;align-items:flex-start}
  .gazette-nfl-report-grid>.injury-report,.gazette-nfl-report-grid>.transactions-desk{padding:10px}}
 
-/* Fantasy playoff edition: only the title masthead changes. */
+/* Fantasy playoff edition: championship-night masthead only. */
 .gazette-masthead.rivalry-masthead{
-  grid-template-columns:minmax(52px,1fr) minmax(0,3fr) minmax(52px,1fr)!important;
-  gap:8px!important;padding:6px!important;
-  background:radial-gradient(ellipse at 10% 0%,#b48b3b66,transparent 40%),radial-gradient(ellipse at 90% 0%,#b48b3b66,transparent 40%),linear-gradient(100deg,#17130b,#09101d 48%,#17130b)!important;
-  border:3px double #e4b866!important;overflow:hidden;position:relative;
+  grid-template-columns:minmax(64px,1fr) minmax(0,3fr) minmax(64px,1fr)!important;
+  gap:8px!important;padding:7px!important;
+  background:radial-gradient(ellipse at 10% 90%,#82531c55,transparent 38%),radial-gradient(ellipse at 90% 90%,#82531c55,transparent 38%),linear-gradient(100deg,#17130b,#080f1a 48%,#17130b)!important;
+  border:3px double #f4ca73!important;overflow:hidden;position:relative;
+  box-shadow:0 0 22px #e7ae3c33,0 12px 38px #0009,inset 0 0 0 1px #72501e;
 }
 .rivalry-masthead .rivalry-banner{display:block;grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;border-radius:3px}
-.rivalry-masthead .masthead-side{color:#ffdb92}
-.rivalry-masthead .masthead-trophy{display:block;height:clamp(42px,6vw,80px);width:auto;max-width:100%;object-fit:contain}
-.rivalry-masthead .masthead-center{min-width:0;color:#fff3d8;padding:3px}
-.rivalry-masthead h1{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0!important;padding:0!important;color:#ffe7ab;text-shadow:0 3px 12px #000!important}
-.rivalry-masthead .playoff-banner{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(0,3fr) 1fr;align-items:center;gap:8px;padding:clamp(12px,3vw,42px) 8px;background:linear-gradient(180deg,#050b16aa,#050b16dd),repeating-linear-gradient(90deg,transparent 0 9.8%,#e9d9b622 10% 10.2%);border:1px solid #b48b3b;text-align:center;color:#ffe7ab}
-.playoff-banner .playoff-bracket{width:100%;max-width:130px;height:auto;justify-self:center;opacity:.7}
-.playoff-banner .playoff-kicker{font:700 clamp(.65rem,1.5vw,1.1rem) Georgia,serif;letter-spacing:.08em;color:#ffe3ae;margin:6px 0}
-.playoff-banner .playoff-title{font:900 clamp(1.3rem,4.4vw,4.6rem)/1.05 Georgia,serif;text-shadow:0 3px 12px #000}
-@media(max-width:700px){.rivalry-masthead .playoff-banner{grid-template-columns:30px minmax(0,1fr) 30px;gap:3px}.playoff-banner .playoff-kicker{letter-spacing:0}}
+.rivalry-masthead .masthead-side{color:#ffe3a3;gap:5px;padding:5px 0;font:800 clamp(.65rem,1vw,.85rem)/1.2 Georgia,serif;text-shadow:0 2px 5px #000}
+.rivalry-masthead .masthead-trophy{display:block;height:clamp(65px,8vw,112px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #000) drop-shadow(0 0 10px #efb64977)}
+.rivalry-masthead .masthead-center{min-width:0;color:#fff3d8;padding:6px 3px}
+.rivalry-masthead h1{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0!important;padding:0!important}
+.rivalry-masthead .playoff-banner{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);
+  align-items:center;gap:clamp(6px,1.5vw,20px);padding:clamp(24px,4vw,58px) clamp(8px,2vw,24px);
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  background:radial-gradient(ellipse at 10% 4%,#ffda8b55,transparent 33%),radial-gradient(ellipse at 90% 4%,#ffda8b55,transparent 33%),linear-gradient(180deg,#060c16a8,#060c16c9 55%,#071b15b8),url('assets/stadium-nfl-unbranded.webp') center 55%/cover no-repeat,#081320;
+  border:1px solid #f4ca73;box-shadow:inset 0 0 0 3px #0b1420,inset 0 0 42px #0009;text-align:center;color:#ffe7ab;
+}
+.rivalry-masthead .playoff-banner::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 12%,#ffd47d19 13%,transparent 34%),linear-gradient(245deg,transparent 12%,#ffd47d19 13%,transparent 34%),radial-gradient(ellipse at center,#050b16aa,transparent 73%);
+}
+.rivalry-masthead .playoff-banner::after{
+  content:'';position:absolute;left:4%;right:4%;bottom:10px;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 8%,#ffe8b8aa 8% 8.35%,transparent 8.35% 10%);
+  border-top:1px solid #e8b76188;border-bottom:1px solid #e8b76166;
+}
+.rivalry-masthead .playoff-banner > div{min-width:0;position:relative}
+.rivalry-masthead .playoff-banner h1{
+  font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;
+  font-size:clamp(2rem,5.1vw,4.85rem)!important;line-height:1.04!important;letter-spacing:-.045em;
+  color:#fff0c5!important;text-shadow:0 2px 0 #ae7429,0 4px 0 #644317,0 7px 16px #000,0 0 20px #ffcb6755!important;
+  overflow-wrap:normal;
+}
+.playoff-banner .playoff-bracket{
+  width:100%;max-width:160px;height:auto;justify-self:center;opacity:.96;overflow:visible;
+  filter:drop-shadow(0 0 5px #ffcc6077) drop-shadow(0 3px 3px #000);
+}
+.playoff-banner .playoff-bracket path{stroke:#ffd981;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.playoff-banner .playoff-bracket rect{fill:#162334;stroke:#ffdb90;stroke-width:1.4}
+.playoff-banner .playoff-bracket circle{fill:#fff0c5;stroke:#bb7b28;stroke-width:1.5}
+.playoff-banner .playoff-kicker{
+  font:800 clamp(.62rem,1.1vw,.95rem)/1.35 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  color:#ffdf9a;margin:12px 0 0;text-shadow:0 2px 5px #000;
+}
+.playoff-banner .playoff-kicker:first-child{
+  display:inline-block;max-width:100%;margin:0 0 12px;padding:6px 12px;border:1px solid #e7b45f;
+  background:linear-gradient(100deg,#4a300e,#101a27 46%,#4a300e);
+  box-shadow:0 0 12px #eebd5044,inset 0 0 0 2px #0c1725;
+}
 .rivalry-masthead .eyebrow{color:#ffe3ae!important}
 .rivalry-masthead .masthead-live-date{color:#fff3d8;background:none!important}
 .rivalry-masthead .masthead-edition{color:#ffe3ae}
 @media(max-width:700px){
-  .gazette-masthead.rivalry-masthead{gap:3px!important;padding:4px!important}
-  .rivalry-masthead .masthead-trophy{height:42px!important}
+  .gazette-masthead.rivalry-masthead{gap:3px!important;padding:4px!important;grid-template-columns:minmax(48px,1fr) minmax(0,3fr) minmax(48px,1fr)!important}
+  .rivalry-masthead .playoff-banner{grid-template-columns:30px minmax(0,1fr) 30px;gap:4px;padding:23px 5px 25px}
+  .rivalry-masthead .playoff-banner h1{font-size:clamp(1.35rem,5.8vw,2.5rem)!important;line-height:1.1!important}
+  .playoff-banner .playoff-kicker{letter-spacing:.045em;font-size:clamp(.53rem,2vw,.74rem);margin-top:9px}
+  .playoff-banner .playoff-kicker:first-child{padding:5px 5px;margin-bottom:9px}
+  .rivalry-masthead .masthead-trophy{height:clamp(48px,15vw,70px)!important;width:auto!important;max-width:100%!important}
   .rivalry-masthead .masthead-side{font-size:.55rem}
   .rivalry-masthead .masthead-center{padding:2px}
+}
+@media(forced-colors:active){
+  .rivalry-masthead .playoff-banner h1{color:CanvasText!important;text-shadow:none!important}
+  .playoff-banner .playoff-bracket path,.playoff-banner .playoff-bracket rect{stroke:CanvasText}
 }
 
 /* Automated newspaper pages preserve the existing editorial columns and theme. */
@@ -720,7 +762,7 @@ article.page.governors-cup-active > h2{
   </div>
   <p id="nfl-stat-ticker-status" class="nfl-ticker-source" role="status" aria-live="polite">Connecting to ESPN NFL player statistics</p>
 </section>
-<header class="gazette-masthead rivalry-masthead"><div class="playoff-banner"><svg class="playoff-bracket" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 10H30V35H55 M5 40H30V35 M5 60H30V85H55 M5 90H30V85 M55 35V85 M55 60H95" fill="none" stroke="#e4b866" stroke-width="2"/></svg><div><div class="playoff-kicker">2026 Fantasy Football · Playoff Edition</div><h1>The Golden Football Gazette</h1><div class="playoff-kicker">The Road to the Golden Football</div></div><svg class="playoff-bracket" viewBox="0 0 100 100" aria-hidden="true"><path d="M95 10H70V35H45 M95 40H70V35 M95 60H70V85H45 M95 90H70V85 M45 35V85 M45 60H5" fill="none" stroke="#e4b866" stroke-width="2"/></svg></div>
+<header class="gazette-masthead rivalry-masthead"><div class="playoff-banner"><svg class="playoff-bracket" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 12H39V29H55 M20 45H39V29 M20 61H39V78H55 M20 94H39V78 M55 29V78 M55 53.5H87" fill="none"/><rect x="4" y="7" width="16" height="10" rx="2"/><rect x="4" y="40" width="16" height="10" rx="2"/><rect x="4" y="56" width="16" height="10" rx="2"/><rect x="4" y="89" width="16" height="10" rx="2"/><circle cx="89" cy="53.5" r="4"/></svg><div><div class="playoff-kicker">2026 Fantasy Football · Playoff Edition</div><h1>The Golden Football Gazette</h1><div class="playoff-kicker">The Road to the Golden Football</div></div><svg class="playoff-bracket" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(100 0) scale(-1 1)"><path d="M20 12H39V29H55 M20 45H39V29 M20 61H39V78H55 M20 94H39V78 M55 29V78 M55 53.5H87" fill="none"/><rect x="4" y="7" width="16" height="10" rx="2"/><rect x="4" y="40" width="16" height="10" rx="2"/><rect x="4" y="56" width="16" height="10" rx="2"/><rect x="4" y="89" width="16" height="10" rx="2"/><circle cx="89" cy="53.5" r="4"/></g></svg></div>
 <div class="masthead-side"><img class="masthead-trophy" style="transform:scaleX(-1)" src="assets/golden-football-trophy.webp" width="480" height="600" alt="Golden Football championship trophy" aria-label="Golden Football championship trophy"><span>Golden Football</span></div><div class="masthead-center"><div class="eyebrow">Fantasy Football Playoff Race · 2026</div><div class="sub masthead-live-date"><span class="date-label">Today · Eastern Time</span><time id="gazette-current-datetime" aria-label="Current Eastern date and time">Current Eastern date and time</time></div><div class="masthead-edition">Gridiron Giggles · Championship &amp; Consolation Race</div></div><div class="masthead-side"><img class="masthead-trophy" src="assets/golden-toilet-trophy.webp" width="480" height="600" alt="Golden Toilet last-place trophy" aria-label="Golden Toilet last-place trophy"><span>Golden Toilet</span></div></header>
 
 <!-- Mobile-only layout/navigation: all original desktop sections remain intact.
