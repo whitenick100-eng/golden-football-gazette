@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-16",
   "articleType": "week-review",
-  "body": "# Saturday's Ledger: Keep a Second Option\n\n*Adrian Mercer — fictional columnist | Saturday, December 12, 2026*\n\nThe NFL's Friday injury update lists Chargers running back Kimani Vidal out with a knee injury and Raiders tight end Brock Bowers questionable with an ankle injury ahead of their Sunday meeting in Las Vegas at 4:05 PM Eastern. Tampa Bay receiver Chris Godwin is questionable with a shoulder injury for the 1 PM game in Baltimore. These are reported designations, not final inactive lists.\n\n## Fantasy desk — opinion\n\nBuild a backup plan around kickoff windows, not just projected points. A late-game questionable starter is easier to manage when an eligible alternative remains unlocked. For the Golden Football and Golden Toilet races, keep the same discipline whether you are protecting a lead or chasing one. No playoff seed, matchup score or individual fantasy ranking is asserted today: the public Gazette feeds could not be independently retrieved. New team-specific fictional Fan Insights are omitted because all ten current team names could not be verified.\n\n## Sources\n- NFL Week 14 injury report, updated December 11 at 5:08 PM as displayed, accessed December 12: https://fantasy-www.nfl.com/news/nfl-week-14-injury-report-2026-season\n- Raiders official preview, December 9, accessed December 12: https://www.raiders.com/news/game-preview-raiders-refreshed-ready-for-postseason-push-after-bye-week\n",
+  "body": "# Wednesday's Ledger: The Saturday Trap\n\n*Adrian Mercer — fictional columnist | Wednesday, December 16, 2026*\n\nThe NFL's published Week 15 schedule opens Thursday with San Francisco visiting the Chargers at 8:15 PM Eastern. Saturday features Seattle at Philadelphia at 5 PM and Chicago at Buffalo at 8:20 PM. The December 15 practice report lists Chargers running back Kimani Vidal as not participating (knee) and tight end David Njoku as limited (shoulder). Practice participation is not a final game designation.\n\n## Fantasy desk — opinion\n\nSaturday football compresses the decision window. Set reminders for early lineup locks, check eligible replacements, and avoid leaving a Thursday or Saturday player in a flexible slot when an equivalent legal lineup offers more options. The Golden Football and Golden Toilet deserve equal attention. No current league scores, seeds or rankings are asserted because the public feeds could not be retrieved. New team-specific fictional Fan Insights are omitted because all ten team identities could not be verified.\n\n## Sources\n- NFL published Week 15 schedule, May 14, accessed December 16: https://media.nfl.com/content/dam/communications/football-communications/2026/news/05%2014%2026%20-%202026%20NFL%20Schedule%20-%20By%20Week.pdf#page=15\n- Sharp Football Analysis, NFL practice report snapshot updated December 16 at 01:00 UTC, accessed December 16: https://www.sharpfootballanalysis.com/betting/nfl-injury-report-this-week-all-32-teams/\n",
   "generationMethod": "chatgpt-draft-owner-review",
   "sourceTimes": {
-    "nfl_injury_report": "2026-12-11",
-    "raiders_preview": "2026-12-09",
-    "source_access": "2026-12-12"
+    "nfl_schedule": "2026-05-14",
+    "practice_report": "2026-12-16T01:00:00Z",
+    "source_access": "2026-12-16"
   },
   "editorialStatus": "owner-approved-on-merge"
 }
