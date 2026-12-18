@@ -1,12 +1,65 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "articleType": "week-review",
-  "body": "# Wednesday's Ledger: The Saturday Trap\n\n*Adrian Mercer — fictional columnist | Wednesday, December 16, 2026*\n\nThe NFL's published Week 15 schedule opens Thursday with San Francisco visiting the Chargers at 8:15 PM Eastern. Saturday features Seattle at Philadelphia at 5 PM and Chicago at Buffalo at 8:20 PM. The December 15 practice report lists Chargers running back Kimani Vidal as not participating (knee) and tight end David Njoku as limited (shoulder). Practice participation is not a final game designation.\n\n## Fantasy desk — opinion\n\nSaturday football compresses the decision window. Set reminders for early lineup locks, check eligible replacements, and avoid leaving a Thursday or Saturday player in a flexible slot when an equivalent legal lineup offers more options. The Golden Football and Golden Toilet deserve equal attention. No current league scores, seeds or rankings are asserted because the public feeds could not be retrieved. New team-specific fictional Fan Insights are omitted because all ten team identities could not be verified.\n\n## Sources\n- NFL published Week 15 schedule, May 14, accessed December 16: https://media.nfl.com/content/dam/communications/football-communications/2026/news/05%2014%2026%20-%202026%20NFL%20Schedule%20-%20By%20Week.pdf#page=15\n- Sharp Football Analysis, NFL practice report snapshot updated December 16 at 01:00 UTC, accessed December 16: https://www.sharpfootballanalysis.com/betting/nfl-injury-report-this-week-all-32-teams/\n",
+  "body": "# Friday's Ledger: The Championship Margin\n\n*Adrian Mercer — fictional columnist | Friday, December 18, 2026*\n\nSan Francisco beat the Chargers 31–21 Thursday night, but the Gridiron Giggles playoff round is far from over. If the Gazette still says “Week 14” while the NFL is playing Week 15, that's by design. ESPN combines NFL Weeks 14 and 15 into one fantasy round in this league. The next fantasy round spans Weeks 16 and 17.\n\nESPN still showed all five current matchups undecided when checked Friday afternoon. That includes both Golden Football matchups and all three consolation games. A lead on the scoreboard is not a final.\n\n## Fantasy desk — opinion\n\nSeattle visits Philadelphia at 5 p.m. Eastern on Saturday, followed by Chicago at Buffalo at 8:20 p.m. Check your lineup before the first kickoff. If two eligible players are starting and one plays later, putting the earlier player in a position-specific slot can keep your flex slot open for a late change. That's useful whether you're protecting a lead or chasing one.\n\n## Sources\n- NFL Week 15 schedule and Thursday final, checked December 18: https://www.nfl.com/schedules/2026/by-week/week-15\n- ESPN league settings and matchup status, checked December 18: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings\n- Gazette league snapshot, December 18 at 21:08 UTC: https://whitenick100-eng.github.io/golden-football-gazette/data/league.json\n",
   "generationMethod": "chatgpt-draft-owner-review",
   "sourceTimes": {
-    "nfl_schedule": "2026-05-14",
-    "practice_report": "2026-12-16T01:00:00Z",
-    "source_access": "2026-12-16"
+    "nfl_schedule": "2026-12-18",
+    "espn_settings": "2026-12-18",
+    "gazette_league": "2026-12-18T21:08:13.360483Z",
+    "source_access": "2026-12-18"
   },
-  "editorialStatus": "owner-approved-on-merge"
+  "editorialStatus": "owner-approved-on-merge",
+  "fanInsights": [
+    {
+      "team": "Cam, Bam Thank you Ma'am.",
+      "quote": "I wrote out both kickoff times. The second week of a round should not need a scavenger hunt.",
+      "fictional": true
+    },
+    {
+      "team": "Violet and Daxs mom!",
+      "quote": "The only projection I trust is that someone will ask why the scoreboard still says Week 14.",
+      "fictional": true
+    },
+    {
+      "team": "Michelle's Magnificent Team",
+      "quote": "A fantasy deficit is not a reason to start a player whose best asset is being on television.",
+      "fictional": true
+    },
+    {
+      "team": "The Automatons",
+      "quote": "We programmed one alarm for kickoff and another for whoever says they forgot there were Saturday games.",
+      "fictional": true
+    },
+    {
+      "team": "4th and 10",
+      "quote": "The first week built a cushion. I would rather keep it than treat it like permission to nap.",
+      "fictional": true
+    },
+    {
+      "team": "Sunday Morning Panic",
+      "quote": "Whoever scheduled Saturday football clearly never consulted our team's name.",
+      "fictional": true
+    },
+    {
+      "team": "Fumbly In My Tumbly",
+      "quote": "I can tolerate a fumble. I draw the line at fumbling the lineup before any of my players take a snap.",
+      "fictional": true
+    },
+    {
+      "team": "Jeremy's Scary Team",
+      "quote": "The scary part isn't seeing a number on Friday. It's believing it won't move by Monday.",
+      "fictional": true
+    },
+    {
+      "team": "HVAC guru",
+      "quote": "A two-week round is like a service call with a return visit. Don't close the ticket after the first stop.",
+      "fictional": true
+    },
+    {
+      "team": "Football Bi@##!",
+      "quote": "I'll celebrate a matchup win when ESPN marks it final. My neighbors have asked for the same courtesy.",
+      "fictional": true
+    }
+  ]
 }
