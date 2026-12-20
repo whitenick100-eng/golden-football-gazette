@@ -1,64 +1,63 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-20",
   "articleType": "week-review",
-  "body": "# Friday's Ledger: The Championship Margin\n\n*Adrian Mercer — fictional columnist | Friday, December 18, 2026*\n\nSan Francisco beat the Chargers 31–21 Thursday night, but the Gridiron Giggles playoff round is far from over. If the Gazette still says “Week 14” while the NFL is playing Week 15, that's by design. ESPN combines NFL Weeks 14 and 15 into one fantasy round in this league. The next fantasy round spans Weeks 16 and 17.\n\nESPN still showed all five current matchups undecided when checked Friday afternoon. That includes both Golden Football matchups and all three consolation games. A lead on the scoreboard is not a final.\n\n## Fantasy desk — opinion\n\nSeattle visits Philadelphia at 5 p.m. Eastern on Saturday, followed by Chicago at Buffalo at 8:20 p.m. Check your lineup before the first kickoff. If two eligible players are starting and one plays later, putting the earlier player in a position-specific slot can keep your flex slot open for a late change. That's useful whether you're protecting a lead or chasing one.\n\n## Sources\n- NFL Week 15 schedule and Thursday final, checked December 18: https://www.nfl.com/schedules/2026/by-week/week-15\n- ESPN league settings and matchup status, checked December 18: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings\n- Gazette league snapshot, December 18 at 21:08 UTC: https://whitenick100-eng.github.io/golden-football-gazette/data/league.json\n",
+  "body": "# Sunday's Ledger: Nothing Is Final Yet\n\n*Adrian Mercer — fictional columnist | Sunday, December 20, 2026*\n\nCarolina beat Cincinnati 45–20 and Green Bay beat Miami 28–7 in Sunday's early games. The NFL has marked those games final. The Gridiron Giggles scoreboard is a different matter: ESPN still marked all five fantasy matchups undecided late Sunday afternoon.\n\n## Fantasy desk — opinion\n\nThis playoff round combines NFL Weeks 14 and 15. New England visits Kansas City on Monday at 8:15 p.m. Eastern, and the second week of the fantasy round isn't finished yet. If your matchup is close, check which starters remain rather than trusting the projected margin. A number can look settled on Sunday and tell a different story on Monday.\n\n## Sources\n- NFL Week 15 schedule and game finals, checked December 20: https://www.nfl.com/schedules/2026/by-week/week-15\n- ESPN Gridiron Giggles league settings and matchup status, checked December 20: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings&view=mMatchupScore\n",
   "generationMethod": "chatgpt-draft-owner-review",
   "sourceTimes": {
-    "nfl_schedule": "2026-12-18",
-    "espn_settings": "2026-12-18",
-    "gazette_league": "2026-12-18T21:08:13.360483Z",
-    "source_access": "2026-12-18"
+    "nfl_schedule": "2026-12-20",
+    "espn_league": "2026-12-20",
+    "source_access": "2026-12-20"
   },
   "editorialStatus": "owner-approved-on-merge",
   "fanInsights": [
     {
       "team": "Cam, Bam Thank you Ma'am.",
-      "quote": "I wrote out both kickoff times. The second week of a round should not need a scavenger hunt.",
+      "quote": "I told everyone I was calm. My refresh button would like to enter a rebuttal.",
       "fictional": true
     },
     {
       "team": "Violet and Daxs mom!",
-      "quote": "The only projection I trust is that someone will ask why the scoreboard still says Week 14.",
+      "quote": "Apparently a watched scoreboard does not boil. I've put in enough time to be sure.",
       "fictional": true
     },
     {
       "team": "Michelle's Magnificent Team",
-      "quote": "A fantasy deficit is not a reason to start a player whose best asset is being on television.",
+      "quote": "One more game on the schedule means one more day of pretending I'm not checking my phone.",
       "fictional": true
     },
     {
       "team": "The Automatons",
-      "quote": "We programmed one alarm for kickoff and another for whoever says they forgot there were Saturday games.",
+      "quote": "We are now running a simulation of how many times one person can say ‘still provisional.’",
       "fictional": true
     },
     {
       "team": "4th and 10",
-      "quote": "The first week built a cushion. I would rather keep it than treat it like permission to nap.",
+      "quote": "The lead is a number, not a piece of hardware. I'll put the shelf back in the garage for now.",
       "fictional": true
     },
     {
       "team": "Sunday Morning Panic",
-      "quote": "Whoever scheduled Saturday football clearly never consulted our team's name.",
+      "quote": "My name promises Sunday panic. The schedule has generously thrown in Monday at no extra charge.",
       "fictional": true
     },
     {
       "team": "Fumbly In My Tumbly",
-      "quote": "I can tolerate a fumble. I draw the line at fumbling the lineup before any of my players take a snap.",
+      "quote": "I tried closing the app. The score was still there later, which felt personal.",
       "fictional": true
     },
     {
       "team": "Jeremy's Scary Team",
-      "quote": "The scary part isn't seeing a number on Friday. It's believing it won't move by Monday.",
+      "quote": "The only scary thing about Monday is finding out I spent Sunday doing the math twice.",
       "fictional": true
     },
     {
       "team": "HVAC guru",
-      "quote": "A two-week round is like a service call with a return visit. Don't close the ticket after the first stop.",
+      "quote": "The thermostat says everything is fine. The scoreboard says I should keep my tools handy.",
       "fictional": true
     },
     {
       "team": "Football Bi@##!",
-      "quote": "I'll celebrate a matchup win when ESPN marks it final. My neighbors have asked for the same courtesy.",
+      "quote": "My group chat has rescinded three victory speeches. It is considering charging a restocking fee.",
       "fictional": true
     }
   ]
