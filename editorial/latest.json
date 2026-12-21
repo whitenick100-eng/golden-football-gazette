@@ -1,63 +1,63 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "articleType": "week-review",
-  "body": "# Sunday's Ledger: Nothing Is Final Yet\n\n*Adrian Mercer — fictional columnist | Sunday, December 20, 2026*\n\nCarolina beat Cincinnati 45–20 and Green Bay beat Miami 28–7 in Sunday's early games. The NFL has marked those games final. The Gridiron Giggles scoreboard is a different matter: ESPN still marked all five fantasy matchups undecided late Sunday afternoon.\n\n## Fantasy desk — opinion\n\nThis playoff round combines NFL Weeks 14 and 15. New England visits Kansas City on Monday at 8:15 p.m. Eastern, and the second week of the fantasy round isn't finished yet. If your matchup is close, check which starters remain rather than trusting the projected margin. A number can look settled on Sunday and tell a different story on Monday.\n\n## Sources\n- NFL Week 15 schedule and game finals, checked December 20: https://www.nfl.com/schedules/2026/by-week/week-15\n- ESPN Gridiron Giggles league settings and matchup status, checked December 20: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings&view=mMatchupScore\n",
+  "body": "# Monday's Ledger: The Last Word Before Christmas\n\n*Adrian Mercer — fictional columnist | Monday, December 21, 2026*\n\nDetroit edged Minnesota 27–24 Sunday night. The NFL closes Week 15 with New England at Kansas City, scheduled for 8:15 p.m. Eastern Monday. ESPN still had both Golden Football semifinals and all three consolation games undecided when checked Monday afternoon.\n\n## Fantasy desk — opinion\n\nThis is the second week of the same fantasy round, not opening night for the championship. The next round spans NFL Weeks 16 and 17. Check who is still eligible to play Monday and wait for ESPN to settle the round before sizing up the finalists. On the consolation side, the Golden Toilet watch is about total season points, not who happened to lose one matchup.\n\n## Sources\n- NFL Week 15 official schedule and results, checked December 21: https://www.nfl.com/schedules/2026/by-week/week-15\n- ESPN league settings and matchup status, checked December 21: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings&view=mMatchupScore\n",
   "generationMethod": "chatgpt-draft-owner-review",
   "sourceTimes": {
-    "nfl_schedule": "2026-12-20",
-    "espn_league": "2026-12-20",
-    "source_access": "2026-12-20"
+    "nfl_schedule": "2026-12-21",
+    "espn_league": "2026-12-21",
+    "source_access": "2026-12-21"
   },
   "editorialStatus": "owner-approved-on-merge",
   "fanInsights": [
     {
       "team": "Cam, Bam Thank you Ma'am.",
-      "quote": "I told everyone I was calm. My refresh button would like to enter a rebuttal.",
+      "quote": "I put my victory speech in drafts. It has now spent more time there than most of my waiver claims.",
       "fictional": true
     },
     {
       "team": "Violet and Daxs mom!",
-      "quote": "Apparently a watched scoreboard does not boil. I've put in enough time to be sure.",
+      "quote": "I hope the league calculator takes Tuesday off. It's earned it, and so have I.",
       "fictional": true
     },
     {
       "team": "Michelle's Magnificent Team",
-      "quote": "One more game on the schedule means one more day of pretending I'm not checking my phone.",
+      "quote": "Two-week rounds are a generous way to give me twice as much time to second-guess a flex spot.",
       "fictional": true
     },
     {
       "team": "The Automatons",
-      "quote": "We are now running a simulation of how many times one person can say ‘still provisional.’",
+      "quote": "All systems nominal, except for one team representative who kept pressing refresh until dawn.",
       "fictional": true
     },
     {
       "team": "4th and 10",
-      "quote": "The lead is a number, not a piece of hardware. I'll put the shelf back in the garage for now.",
+      "quote": "We held a meeting about protecting our lead. Attendance was one person, the app, and a pen that ran out of ink.",
       "fictional": true
     },
     {
       "team": "Sunday Morning Panic",
-      "quote": "My name promises Sunday panic. The schedule has generously thrown in Monday at no extra charge.",
+      "quote": "I petitioned for Monday Morning Panic as a temporary name. The committee said it was too accurate.",
       "fictional": true
     },
     {
       "team": "Fumbly In My Tumbly",
-      "quote": "I tried closing the app. The score was still there later, which felt personal.",
+      "quote": "My lucky routine is dropping my phone, picking it up, and hoping the score changed while it was down.",
       "fictional": true
     },
     {
       "team": "Jeremy's Scary Team",
-      "quote": "The only scary thing about Monday is finding out I spent Sunday doing the math twice.",
+      "quote": "There is nothing scarier than the little word ‘projected’ beside a big number.",
       "fictional": true
     },
     {
       "team": "HVAC guru",
-      "quote": "The thermostat says everything is fine. The scoreboard says I should keep my tools handy.",
+      "quote": "I can diagnose a thermostat faster than I can tell whether this matchup is over.",
       "fictional": true
     },
     {
       "team": "Football Bi@##!",
-      "quote": "My group chat has rescinded three victory speeches. It is considering charging a restocking fee.",
+      "quote": "I checked the season total again. Somehow the calculator is still refusing to accept style points.",
       "fictional": true
     }
   ]
