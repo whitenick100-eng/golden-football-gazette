@@ -1,63 +1,64 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "articleType": "week-review",
-  "body": "# Monday's Ledger: The Last Word Before Christmas\n\n*Adrian Mercer — fictional columnist | Monday, December 21, 2026*\n\nDetroit edged Minnesota 27–24 Sunday night. The NFL closes Week 15 with New England at Kansas City, scheduled for 8:15 p.m. Eastern Monday. ESPN still had both Golden Football semifinals and all three consolation games undecided when checked Monday afternoon.\n\n## Fantasy desk — opinion\n\nThis is the second week of the same fantasy round, not opening night for the championship. The next round spans NFL Weeks 16 and 17. Check who is still eligible to play Monday and wait for ESPN to settle the round before sizing up the finalists. On the consolation side, the Golden Toilet watch is about total season points, not who happened to lose one matchup.\n\n## Sources\n- NFL Week 15 official schedule and results, checked December 21: https://www.nfl.com/schedules/2026/by-week/week-15\n- ESPN league settings and matchup status, checked December 21: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings&view=mMatchupScore\n",
+  "body": "# Tuesday's Ledger: The Rematch for Gold\n\n*Adrian Mercer — fictional columnist | Tuesday, December 22, 2026*\n\nThe Golden Football final is set. 4th and 10 edged HVAC guru 270.42–263.88, while Jeremy's Scary Team advanced against Michelle's Magnificent Team, 327.58–268.16. ESPN marked both semifinal results decided and lists 4th and 10 against Jeremy in matchup 71. Their Week 8 meeting went to 4th and 10, 172.70–109.20.\n\nThe consolation round stays interesting: Cam, Bam Thank you Ma'am. defeated The Automatons 240.02–218.58 and now faces Football Bi@##! The Golden Toilet is determined by cumulative season points, including consolation, so it remains unclaimed too.\n\n## Fantasy desk — opinion\n\nNeither finalist carries a single point from Week 8 into the championship. Weeks 16 and 17 make up the final fantasy round. The first NFL game is Houston at Philadelphia on Christmas Eve at 8:15 p.m. Eastern. Set lineups before the holiday games, then let the scoreboard do its work. The gold is not awarded for a strong prediction.\n\n## Sources\n- ESPN league settings and completed matchups, checked December 22: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings&view=mMatchupScore\n- Gazette current league snapshot, December 22 at 21:01 UTC: https://whitenick100-eng.github.io/golden-football-gazette/data/league.json\n- NFL Week 16 schedule, finalized December 14: https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16\n",
   "generationMethod": "chatgpt-draft-owner-review",
   "sourceTimes": {
-    "nfl_schedule": "2026-12-21",
-    "espn_league": "2026-12-21",
-    "source_access": "2026-12-21"
+    "nfl_schedule": "2026-12-14",
+    "espn_league": "2026-12-22",
+    "gazette_league": "2026-12-22T21:01:55.277714+00:00",
+    "source_access": "2026-12-22"
   },
   "editorialStatus": "owner-approved-on-merge",
   "fanInsights": [
     {
       "team": "Cam, Bam Thank you Ma'am.",
-      "quote": "I put my victory speech in drafts. It has now spent more time there than most of my waiver claims.",
+      "quote": "The consolation win was nice, but the next matchup is my holiday assignment. No wrapping paper required.",
       "fictional": true
     },
     {
       "team": "Violet and Daxs mom!",
-      "quote": "I hope the league calculator takes Tuesday off. It's earned it, and so have I.",
+      "quote": "I checked the season total twice. I'm hoping for a much more generous Christmas than the calculator has planned.",
       "fictional": true
     },
     {
       "team": "Michelle's Magnificent Team",
-      "quote": "Two-week rounds are a generous way to give me twice as much time to second-guess a flex spot.",
+      "quote": "The semifinals are behind us. If anyone needs me, I'm reserving the right to be magnificent in consolation.",
       "fictional": true
     },
     {
       "team": "The Automatons",
-      "quote": "All systems nominal, except for one team representative who kept pressing refresh until dawn.",
+      "quote": "Our system has accepted defeat, filed the error report and is preparing the next game plan.",
       "fictional": true
     },
     {
       "team": "4th and 10",
-      "quote": "We held a meeting about protecting our lead. Attendance was one person, the app, and a pen that ran out of ink.",
+      "quote": "Six point five four. That margin deserves a permanent place on my heart rate monitor.",
       "fictional": true
     },
     {
       "team": "Sunday Morning Panic",
-      "quote": "I petitioned for Monday Morning Panic as a temporary name. The committee said it was too accurate.",
+      "quote": "Christmas Eve kickoff? Finally, a scheduling decision that makes my team name seem incomplete.",
       "fictional": true
     },
     {
       "team": "Fumbly In My Tumbly",
-      "quote": "My lucky routine is dropping my phone, picking it up, and hoping the score changed while it was down.",
+      "quote": "There is still a consolation game, so I have one more opportunity to prove the bench knows what's going on.",
       "fictional": true
     },
     {
       "team": "Jeremy's Scary Team",
-      "quote": "There is nothing scarier than the little word ‘projected’ beside a big number.",
+      "quote": "Three hundred twenty-seven points was fun. Unfortunately the championship scoreboard has a factory reset button.",
       "fictional": true
     },
     {
       "team": "HVAC guru",
-      "quote": "I can diagnose a thermostat faster than I can tell whether this matchup is over.",
+      "quote": "Six point five four was a painful margin for a loss. I'm calling it an extremely expensive service call.",
       "fictional": true
     },
     {
       "team": "Football Bi@##!",
-      "quote": "I checked the season total again. Somehow the calculator is still refusing to accept style points.",
+      "quote": "I'm ready for the next game. The season-point calculator is not receiving a Christmas card.",
       "fictional": true
     }
   ]
