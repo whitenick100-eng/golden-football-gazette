@@ -764,6 +764,11 @@ body::before{content:""!important;display:block!important;position:fixed!importa
 @media(max-width:700px){body{background-size:100% 100%,100% auto!important;background-position:center top!important;background-attachment:fixed!important}.wrap>section:not(.gazette-mobile-only),.wrap>article,.wrap>.paper,.page .section,.wrap>details.archive,.wrap>.nfl-banner,.gazette-mobile-feature,.gazette-mobile-tile{border-width:10px!important}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important;transform:translateX(48vw)!important}}
 @media(forced-colors:active){body::before{display:none!important}.wrap>section,.page .section,.wrap>.paper{border-image:none!important;border:1px solid CanvasText!important}}
+
+/* Foreground Santa flight: decorative overlay, never captures input. */
+body::before{z-index:2147483000!important;top:0!important;left:0!important;width:clamp(150px,30vw,420px)!important;height:clamp(40px,8vw,112px)!important;filter:drop-shadow(0 2px 5px #0009);animation:gazetteVisibleSanta 30s linear infinite!important;pointer-events:none!important}
+@keyframes gazetteVisibleSanta{0%{transform:translate3d(-105%,8vh,0) scaleX(1)}20%{transform:translate3d(35vw,18vh,0) scaleX(1)}40%{transform:translate3d(105vw,35vh,0) scaleX(1)}41%{transform:translate3d(105vw,55vh,0) scaleX(-1)}65%{transform:translate3d(35vw,67vh,0) scaleX(-1)}85%{transform:translate3d(-105%,40vh,0) scaleX(-1)}86%{transform:translate3d(-105%,8vh,0) scaleX(1)}100%{transform:translate3d(-105%,8vh,0) scaleX(1)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important;transform:translate3d(5vw,5vh,0)!important}}
 </style>
 <link rel="stylesheet" href="assets/mobile-gazette.css">
 </head>
