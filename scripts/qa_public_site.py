@@ -46,6 +46,7 @@ def check(root=ROOT, output=OUT):
               "assets/mobile-gazette.js",
               "assets/espn-matchups.js",
               "assets/espn-team-logos.json",
+              "assets/awards-2026.mp4",
               "assets/rivalry-masthead.webp",
               "assets/golden-football-trophy.webp",
               "assets/golden-toilet-trophy.webp",
@@ -59,6 +60,8 @@ def check(root=ROOT, output=OUT):
     if (root/"data/nascar-ticker.json").is_file():
         required.add("data/nascar-ticker.json")
     assert required.issubset(public_files), "Missing required web assets"
+    assert 'href="assets/awards-2026.mp4"' in rendered, "Missing awards ceremony link"
+    assert (output/"assets/awards-2026.mp4").read_bytes() == (root/"assets/awards-2026.mp4").read_bytes(), "Ceremony differs from approved source"
     allowed=required | {"editorial/latest.json"} | {"assets/fantasy-logos/manifest.json"}
     allowed.update("data/"+name for name in PUBLIC_DATA)
     for name in public_files:

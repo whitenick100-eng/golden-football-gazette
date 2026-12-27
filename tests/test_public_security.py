@@ -33,6 +33,8 @@ class PublicSiteSecurityTests(unittest.TestCase):
         (self.root/"assets/mobile-gazette.js").write_text("console.log('mobile navigation')\n")
         (self.root/"assets/espn-matchups.js").write_text("console.log('scoreboard')\n")
         (self.root/"assets/espn-team-logos.json").write_text("{}")
+        (self.root/"assets/awards-2026.mp4").write_bytes(b"public ceremony fixture")
+        (self.root/"assets/private-video.mp4").write_bytes(b"unapproved video fixture")
         (self.root/".github/workflows").mkdir(parents=True)
         (self.root/".github/workflows/publish.yml").write_text("secrets: PRIVATE\n")
         (self.root/"scripts").mkdir()
@@ -54,6 +56,9 @@ class PublicSiteSecurityTests(unittest.TestCase):
     def test_public_artifact_contains_only_allowlisted_files(self):
         published=build.build(self.root)
         self.assertIn("index.html",published)
+        self.assertIn("assets/awards-2026.mp4",published)
+        self.assertNotIn("assets/private-video.mp4",published)
+        self.assertEqual((self.root/"public/assets/awards-2026.mp4").read_bytes(), b"public ceremony fixture")
         self.assertIn("assets/stadium-nfl-unbranded.webp",published)
         self.assertIn("assets/dynamic-newspaper.js",published)
         self.assertIn("assets/lead-story-live.js",published)

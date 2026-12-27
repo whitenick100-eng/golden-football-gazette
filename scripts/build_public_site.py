@@ -43,6 +43,8 @@ STATIC_ASSETS = (
     "assets/mobile-gazette.js",
     "assets/espn-matchups.js",
     "assets/espn-team-logos.json",
+    # Owner-approved public 2026 league ceremony (browser-ready MP4).
+    "assets/awards-2026.mp4",
     # Owner-reviewed rivalry masthead artwork.
     "assets/rivalry-masthead.webp",
     "assets/golden-football-trophy.webp",
