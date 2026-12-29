@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "release_kind": "voice_only_owner_review",
+  "date": "2026-12-29",
+  "status": "candidate_pending_human_listening_review",
+  "league_id": 1413446022,
+  "season": 2026,
+  "source": {
+    "existing_video_blob": "31dfa2d5ef79ba15905c02df630f6d1618b45b23",
+    "existing_video_release_pr": "https://github.com/whitenick100-eng/golden-football-gazette/pull/116",
+    "base_commit": "64f58a6cc5e9b61181baab6070b2fefc3dee77aa",
+    "source_scope": "Existing approved regular-season honors and December 21 historical playoff preview; no facts refreshed or new winners declared.",
+    "playoff_preview_as_of": "2026-12-21",
+    "final_results_verified_for_this_release": false
+  },
+  "material_changes": [
+    "Full original-voice narration regenerated in 27 time-aligned segments across 52 scenes.",
+    "Professional emcee direction: natural cadence, diction, breath, restrained laughter, occasional sympathetic sighs, celebratory reveals and escalating suspense.",
+    "Historical playoff preview explicitly identified as historical; no winner inferred.",
+    "Original visuals, video track, runtime and public media path unchanged."
+  ],
+  "awards_decisions": "No award or winner decision changed. Existing regular-season honors retained; championship and full-season Golden Toilet remain unconfirmed in this historical preview.",
+  "media": {
+    "path": "assets/awards-2026.mp4",
+    "duration_seconds": 895,
+    "bytes": 11170287,
+    "sha256": "94773acb5be1c1349ec09b726b74215991f33a38b953c795acf0cc50db212b7b",
+    "git_blob_sha": "3d77d8620de2f1dd549d98b65495b1fa291b1364",
+    "video_stream_sha256": "c94d674185786773500318a32919eff04eb0bea41961f117a3c8cd33868a5751",
+    "video_codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "audio_codec": "aac",
+    "channels": 1,
+    "integrated_loudness_lufs": -20,
+    "true_peak_dbfs": -0.8
+  },
+  "verification": {
+    "full_audio_video_decode": "pass",
+    "original_video_stream_hash_match": true,
+    "exact_runtime_match": true,
+    "git_blob_hash_match": true,
+    "all_27_segments_rendered": true,
+    "longest_measured_quiet_span_seconds": 7,
+    "spoken_word_accuracy_pronunciation_emotion_and_scene_sync": "Human listening review required; automated checks cannot establish expressive delivery or spoken-word accuracy.",
+    "verification_run_url": null,
+    "verification_run_note": "Local technical QA only; GitHub checks not yet run."
+  },
+  "publication": "Manual owner review only; do not auto-merge or claim published until approved and deployed."
+}
