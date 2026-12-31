@@ -1,64 +1,64 @@
 {
-  "date": "2026-12-22",
-  "articleType": "week-review",
-  "body": "# Tuesday's Ledger: The Rematch for Gold\n\n*Adrian Mercer — fictional columnist | Tuesday, December 22, 2026*\n\nThe Golden Football final is set. 4th and 10 edged HVAC guru 270.42–263.88, while Jeremy's Scary Team advanced against Michelle's Magnificent Team, 327.58–268.16. ESPN marked both semifinal results decided and lists 4th and 10 against Jeremy in matchup 71. Their Week 8 meeting went to 4th and 10, 172.70–109.20.\n\nThe consolation round stays interesting: Cam, Bam Thank you Ma'am. defeated The Automatons 240.02–218.58 and now faces Football Bi@##! The Golden Toilet is determined by cumulative season points, including consolation, so it remains unclaimed too.\n\n## Fantasy desk — opinion\n\nNeither finalist carries a single point from Week 8 into the championship. Weeks 16 and 17 make up the final fantasy round. The first NFL game is Houston at Philadelphia on Christmas Eve at 8:15 p.m. Eastern. Set lineups before the holiday games, then let the scoreboard do its work. The gold is not awarded for a strong prediction.\n\n## Sources\n- ESPN league settings and completed matchups, checked December 22: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1413446022?view=mSettings&view=mMatchupScore\n- Gazette current league snapshot, December 22 at 21:01 UTC: https://whitenick100-eng.github.io/golden-football-gazette/data/league.json\n- NFL Week 16 schedule, finalized December 14: https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16\n",
+  "date": "2026-12-31",
+  "articleType": "daily",
+  "body": "# New Year's Eve: The Gold Can Wait, the Lineups Cannot\n\n*Adrian Mercer — fictional columnist | Thursday, December 31, 2026*\n\nJeremy's Scary Team leads 4th and 10, 145.58–119.64, in the Golden Football final. The 25.94-point advantage is provisional: ESPN marks matchup 71 undecided, with NFL Week 17 still to play. The regular-season leader finished 11–2; Jeremy finished 8–5. Neither record settles this final.\n\nHVAC guru leads Michelle's Magnificent Team 149.84–115.68 in the winners' consolation ladder. In the other consolation fixtures, Cam, Bam Thank you Ma'am. leads Football Bi@##! 104.10–89.44; The Automatons leads Violet and Daxs mom! 115.00–80.04; Sunday Morning Panic leads Fumbly In My Tumbly 108.64–95.68. All five fixtures remain undecided. The Golden Toilet is not awarded here: cumulative final season scoring is not yet confirmed.\n\n## Football desk — opinion\n\nBaltimore visits Cincinnati tonight at 8:15 p.m. Eastern, opening NFL Week 17. My advice: check lineup availability before kickoff, then enjoy the countdown. A lead is a cushion, not a trophy. The latest available player leaderboard is fantasy Week 14, not a current Week 15 ranking; no new player awards are claimed.\n\n## Sources\n- ESPN public fantasy snapshot: December 31, 07:56:04 UTC, via verified Gazette build https://github.com/whitenick100-eng/golden-football-gazette/actions/runs/52927145822\n- NFL schedule snapshot: December 31, 07:56:05 UTC, same build.\n- Official NFL Week 17 schedule, checked December 31: https://www.nfl.com/schedules/2026/by-week/week-17\n",
   "generationMethod": "chatgpt-draft-owner-review",
   "sourceTimes": {
-    "nfl_schedule": "2026-12-14",
-    "espn_league": "2026-12-22",
-    "gazette_league": "2026-12-22T21:01:55.277714+00:00",
-    "source_access": "2026-12-22"
+    "nfl_schedule": "2026-12-31T07:56:05.505026+00:00",
+    "espn_league": "2026-12-31T07:56:04.914735+00:00",
+    "gazette_league": "2026-12-31T07:56:04.914735+00:00",
+    "source_access": "2026-12-31"
   },
   "editorialStatus": "owner-approved-on-merge",
   "fanInsights": [
     {
-      "team": "Cam, Bam Thank you Ma'am.",
-      "quote": "The consolation win was nice, but the next matchup is my holiday assignment. No wrapping paper required.",
-      "fictional": true
-    },
-    {
-      "team": "Violet and Daxs mom!",
-      "quote": "I checked the season total twice. I'm hoping for a much more generous Christmas than the calculator has planned.",
-      "fictional": true
-    },
-    {
-      "team": "Michelle's Magnificent Team",
-      "quote": "The semifinals are behind us. If anyone needs me, I'm reserving the right to be magnificent in consolation.",
-      "fictional": true
-    },
-    {
-      "team": "The Automatons",
-      "quote": "Our system has accepted defeat, filed the error report and is preparing the next game plan.",
-      "fictional": true
-    },
-    {
       "team": "4th and 10",
-      "quote": "Six point five four. That margin deserves a permanent place on my heart rate monitor.",
-      "fictional": true
-    },
-    {
-      "team": "Sunday Morning Panic",
-      "quote": "Christmas Eve kickoff? Finally, a scheduling decision that makes my team name seem incomplete.",
-      "fictional": true
-    },
-    {
-      "team": "Fumbly In My Tumbly",
-      "quote": "There is still a consolation game, so I have one more opportunity to prove the bench knows what's going on.",
+      "quote": "My New Year's resolution is to erase 25.94 points before making any other resolutions.",
       "fictional": true
     },
     {
       "team": "Jeremy's Scary Team",
-      "quote": "Three hundred twenty-seven points was fun. Unfortunately the championship scoreboard has a factory reset button.",
+      "quote": "The champagne is staying in the refrigerator until the scoreboard says final.",
+      "fictional": true
+    },
+    {
+      "team": "Michelle's Magnificent Team",
+      "quote": "Magnificence is a year-round commitment, even when the scoreboard disagrees.",
       "fictional": true
     },
     {
       "team": "HVAC guru",
-      "quote": "Six point five four was a painful margin for a loss. I'm calling it an extremely expensive service call.",
+      "quote": "The lead is comfortable, but I am not switching off the thermostat just yet.",
+      "fictional": true
+    },
+    {
+      "team": "Cam, Bam Thank you Ma'am.",
+      "quote": "I would like to ring in the new year with fewer lineup emergencies.",
       "fictional": true
     },
     {
       "team": "Football Bi@##!",
-      "quote": "I'm ready for the next game. The season-point calculator is not receiving a Christmas card.",
+      "quote": "My comeback plan has a calculator, a remote control and absolutely no guarantees.",
+      "fictional": true
+    },
+    {
+      "team": "The Automatons",
+      "quote": "System update scheduled for kickoff. Victory confirmation remains disabled.",
+      "fictional": true
+    },
+    {
+      "team": "Violet and Daxs mom!",
+      "quote": "The dogs are offering moral support, but neither has agreed to manage my lineup.",
+      "fictional": true
+    },
+    {
+      "team": "Fumbly In My Tumbly",
+      "quote": "My holiday leftovers are more reliable than my fantasy predictions.",
+      "fictional": true
+    },
+    {
+      "team": "Sunday Morning Panic",
+      "quote": "Thursday night panic is a limited-edition holiday special.",
       "fictional": true
     }
   ]
